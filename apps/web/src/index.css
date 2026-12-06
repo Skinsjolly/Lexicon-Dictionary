@@ -1,4 +1,18 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap');
+/* Self-hosted: avoids two extra DNS/TLS round-trips before first paint. */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/dm-sans.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/fraunces.woff2') format('woff2');
+}
 
 @tailwind base;
 @tailwind components;
@@ -15,10 +29,12 @@
 
   html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
     @apply bg-canvas text-ink-900 antialiased transition-colors duration-300;
+    overflow-x: hidden;
     background-image:
       radial-gradient(circle at 12% -10%, rgba(99, 102, 241, 0.08), transparent 42%),
       radial-gradient(circle at 92% 0%, rgba(16, 185, 129, 0.06), transparent 38%);
@@ -78,5 +94,18 @@
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+}
+
+/* Phones: keep form fields at 16px so iOS doesn't zoom on focus, and keep
+   content clear of home-indicator / notch areas. */
+@media (max-width: 640px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+  footer {
+    padding-bottom: calc(2rem + env(safe-area-inset-bottom));
   }
 }

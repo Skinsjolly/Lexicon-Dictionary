@@ -104,7 +104,7 @@ export function SearchBar({
             className={`pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 ${hero ? 'h-5 w-5' : 'h-4 w-4'}`}
           />
           <input
-            className={`${hero ? 'input !py-5 !pl-12 !pr-5 text-lg' : 'input !py-3 !pl-10 !pr-4 !text-sm'}`}
+            className={`${hero ? 'input !py-5 !pl-12 !pr-5 text-lg' : 'input !py-3 !pl-10 !pr-4 !text-base'}`}
             value={value}
             onChange={(event) => {
               setValue(event.target.value);

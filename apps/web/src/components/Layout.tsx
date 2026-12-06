@@ -5,7 +5,7 @@ import { useTheme } from '../hooks/useTheme';
 export function Layout() {
   const { theme, toggle } = useTheme();
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-[100dvh] flex-col">
       <Navbar theme={theme} onToggleTheme={toggle} />
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-20 pt-8 sm:px-6 sm:pt-12"><Outlet /></main>
       <footer className="border-t border-slate-200/70 py-8 dark:border-white/10">
