@@ -97,6 +97,25 @@
   }
 }
 
+/* Phones and tablets: a fixed background repaints the whole page on every
+   scroll frame, and a blurred sticky header re-blurs continuously. Swap both
+   for cheap solid equivalents so scrolling stays smooth. */
+@media (max-width: 900px) {
+  body {
+    background-attachment: scroll;
+  }
+
+  header.sticky {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-color: rgba(255, 255, 255, 0.96);
+  }
+
+  html.dark header.sticky {
+    background-color: rgba(13, 15, 20, 0.96);
+  }
+}
+
 /* Phones: keep form fields at 16px so iOS doesn't zoom on focus, and keep
    content clear of home-indicator / notch areas. */
 @media (max-width: 640px) {
