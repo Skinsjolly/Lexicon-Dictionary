@@ -15,7 +15,7 @@ export function HomePage() {
     <div className="space-y-16">
       <section className="relative mx-auto max-w-4xl pt-6 text-center animate-fade-up">
         <div className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white/80 px-4 py-1.5 text-xs font-semibold text-brand-700 shadow-sm dark:border-brand-400/20 dark:bg-brand-500/10 dark:text-brand-300"><WandSparkles size={14} /> Definitions, clarified. Examples, reimagined.</div>
-        <h1 className="text-balance font-display text-5xl font-semibold leading-[1.08] tracking-tight text-slate-900 sm:text-7xl dark:text-white">Look closer.<br /><span className="bg-gradient-to-r from-brand-600 to-mint-600 bg-clip-text text-transparent dark:from-brand-300 dark:to-mint-400">Speak clearer.</span></h1>
+        <h1 className="text-balance font-display text-5xl font-semibold leading-[1.08] tracking-tight text-slate-900 sm:text-6xl lg:text-7xl dark:text-white">Look closer.<br /><span className="bg-gradient-to-r from-brand-600 to-mint-600 bg-clip-text text-transparent dark:from-brand-300 dark:to-mint-400">Speak clearer.</span></h1>
         <p className="mx-auto mt-6 max-w-xl text-balance text-base leading-7 text-slate-500 sm:text-lg dark:text-slate-400">A modern dictionary with clean definitions, pronunciation, and original AI-written sentences that show words in real life.</p>
         <div className="mx-auto mt-10 max-w-3xl text-left"><SearchBar /></div>
         <div className="mt-5 flex flex-wrap items-center justify-center gap-2 text-sm"><span className="text-slate-400">Try:</span>{suggestions.map((word) => <Link key={word} to={`/word/${word}`} className="chip">{word}</Link>)}</div>
